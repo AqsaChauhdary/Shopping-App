@@ -1,4 +1,6 @@
-const BASE_URL = 'https://dummyjson.com/products'
+const BASE_URL = import.meta.env.DEV
+  ? 'https://dummyjson.com/products'
+  : '/api/products'
 
 // limit=0 asks DummyJSON for every matching product (the default is only 30).
 export function getProductsUrl(search, category) {
