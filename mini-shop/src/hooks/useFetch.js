@@ -19,7 +19,11 @@ export default function useFetch(url) {
             response.status === 404 ? 'Not found.' : `Request failed (${response.status}).`,
           )
         }
-        const data = await response.json()
+        const text = await response.text()
+        // On the live site, load pictures through Netlify as well.
+        const data = JSON.parse(
+          import.meta.env.DEV ? text : text.replaceAll('https://cdn.dummyjson.com', '/cdn'),
+        )
         setResult({ key, data, error: null })
       } catch (error) {
         if (error.name !== 'AbortError') {
